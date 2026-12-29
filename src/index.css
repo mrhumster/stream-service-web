@@ -160,56 +160,6 @@ body {
   --sidebar-ring: oklch(0.55 0.016 285.938);
 }
 
-/* Moveset pilot theme — palette from moveset-ui gallery/page.css */
-.moveset {
-  --background: #ffffff;
-  --foreground: #241339;
-  --card: #ffffff;
-  --card-foreground: #241339;
-  --popover: #ffffff;
-  --popover-foreground: #241339;
-  --primary: #241339;
-  --primary-foreground: #ffffff;
-  --secondary: #efeaf8;
-  --secondary-foreground: #241339;
-  --muted: #f1edfa;
-  --muted-foreground: #6b6288;
-  --accent: #efeaf8;
-  --accent-foreground: #241339;
-  --destructive: #c22a36;
-  --border: #cbc4dc;
-  --input: #cbc4dc;
-  --ring: #c22a36;
-  --chart-1: #c22a36;
-  --chart-2: #241339;
-  --chart-3: #6b6288;
-  --chart-4: #cbc4dc;
-  --chart-5: #8a6bd1;
-  --sidebar: #fbf9ff;
-  --sidebar-foreground: #241339;
-  --sidebar-primary: #241339;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #efeaf8;
-  --sidebar-accent-foreground: #241339;
-  --sidebar-border: #cbc4dc;
-  --sidebar-ring: #c22a36;
-}
-
-moveset-publish:not(:defined) {
-  display: block;
-  width: 900px;
-  max-width: 100%;
-  height: 372px;
-  margin: 0 auto;
-}
-
-@media (max-width: 939px) {
-  moveset-publish:not(:defined) {
-    width: 348px;
-    height: 600px;
-  }
-}
-
 :root:not(.dark):not(.soft) video {
   color-scheme: light;
 }
@@ -218,9 +168,6 @@ moveset-publish:not(:defined) {
 }
 :root.soft video {
   color-scheme: dark;
-}
-:root.moveset video {
-  color-scheme: light;
 }
 
 @layer base {

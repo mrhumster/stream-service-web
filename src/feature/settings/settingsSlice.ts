@@ -1,6 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { Theme } from "@/components/theme-context";
-import { MOVESET_ENABLED } from "@/feature/moveset/flags";
 
 interface SettingsState {
   autoplay: boolean;
@@ -9,30 +8,10 @@ interface SettingsState {
 
 const STORAGE_KEY = "gocast-settings";
 
-function normalizeTheme(theme: unknown): Theme {
-  if (theme === "moveset" && !MOVESET_ENABLED) return "soft";
-  if (
-    theme === "light" ||
-    theme === "soft" ||
-    theme === "dark" ||
-    theme === "system" ||
-    (theme === "moveset" && MOVESET_ENABLED)
-  ) {
-    return theme;
-  }
-  return "system";
-}
-
 function loadSettings(): SettingsState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<SettingsState>;
-      return {
-        autoplay: parsed.autoplay !== false,
-        theme: normalizeTheme(parsed.theme),
-      };
-    }
+    if (raw) return JSON.parse(raw);
   } catch { /* ignore */ }
   return { autoplay: true, theme: "system" };
 }

@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export type Theme = "dark" | "light" | "system" | "soft" | "moveset";
+export type Theme = "dark" | "light" | "system" | "soft";
 
 export type ThemeProviderState = {
   theme: Theme;

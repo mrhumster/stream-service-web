@@ -47,19 +47,6 @@ import { CommentsSection } from "@/components/comments/comments-section";
 import { ShareButton } from "@/components/stream/share-button";
 import { ExportDownloadButton } from "@/components/stream/export-download-button";
 import { PeopleBlock } from "@/components/faces/people-block";
-import { MovesetPublish } from "@/components/moveset/MovesetPublish";
-import { useTheme, type Theme } from "@/components/theme-context";
-import { MOVESET_ENABLED } from "@/feature/moveset/flags";
-
-function resolveWidgetTheme(theme: Theme): "light" | "dark" {
-  if (theme === "dark" || theme === "soft") return "dark";
-  if (theme === "system") {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
-  return "light";
-}
 
 const pixelBtn =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap bg-primary text-primary-foreground hover:bg-primary/90 border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] active:shadow-none active:translate-x-1 active:translate-y-1 rounded-none uppercase text-xs h-9 px-4 font-bold";
@@ -82,7 +69,6 @@ export const StreamPage = () => {
   const authUser = useAppSelector((state) => state.auth.authUser);
   const autoplay = useAppSelector((s) => s.settings.autoplay);
   const { token, isInitializing } = useAuth();
-  const { theme } = useTheme();
   const { data: stream, isLoading, error } = useGetStreamQuery(id!);
   const {
     url: videoUrl,
@@ -192,26 +178,6 @@ export const StreamPage = () => {
     }
   };
 
-  const handlePublishWidget = async () => {
-    try {
-      await publishStream({ id: stream.id }).unwrap();
-      toast.success("Stream published");
-    } catch (err) {
-      toast.error(getErrorMessage(err));
-      throw err;
-    }
-  };
-
-  const handleUnpublishUndo = async () => {
-    try {
-      await unpublishStream({ id: stream.id }).unwrap();
-      toast.success("Stream returned to draft");
-    } catch (err) {
-      toast.error(getErrorMessage(err));
-      throw err;
-    }
-  };
-
   const handleProcessFaces = async () => {
     try {
       await processFaces({ id: stream!.id }).unwrap();
@@ -234,20 +200,6 @@ export const StreamPage = () => {
       <h2 className="text-2xl font-bold uppercase tracking-tighter mb-6">
         <MarqueeTitle text={stream.title} />
       </h2>
-
-      {MOVESET_ENABLED && isOwner && (isReady || isPublish) && (
-        <div className="mb-6 overflow-visible">
-          <MovesetPublish
-            heading="Publish stream"
-            line={isPublish ? "Live for everyone" : "Ready to go live"}
-            live={Boolean(isPublish)}
-            theme={resolveWidgetTheme(theme)}
-            onPublish={handlePublishWidget}
-            onUndo={handleUnpublishUndo}
-            onError={(err) => toast.error(getErrorMessage(err))}
-          />
-        </div>
-      )}
 
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Left column: player + actions + metadata */}
@@ -406,7 +358,7 @@ export const StreamPage = () => {
               ) : null}
               </>
               )}
-              {isReady && !MOVESET_ENABLED && (
+              {isReady && (
                 <button
                   disabled={isPublish || isPublished}
                   onClick={() => setConfirmAction("publish")}

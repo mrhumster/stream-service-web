@@ -4,7 +4,6 @@ import {
   type Theme,
   type ThemeProviderState,
 } from "@/components/theme-context";
-import { MOVESET_ENABLED } from "@/feature/moveset/flags";
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -12,37 +11,20 @@ type ThemeProviderProps = {
   storageKey?: string;
 };
 
-const THEME_CLASSES = ["light", "dark", "soft", "moveset"];
-
-function sanitizeTheme(theme: unknown, fallback: Theme): Theme {
-  if (theme === "moveset" && !MOVESET_ENABLED) return "soft";
-  if (
-    theme === "light" ||
-    theme === "soft" ||
-    theme === "dark" ||
-    theme === "system" ||
-    (theme === "moveset" && MOVESET_ENABLED)
-  ) {
-    return theme;
-  }
-  return fallback;
-}
-
 export function ThemeProvider({
   children,
   defaultTheme = "system",
   storageKey = "vite-ui-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const fallback = sanitizeTheme(defaultTheme, "system");
-    return sanitizeTheme(localStorage.getItem(storageKey), fallback);
-  });
+  const [theme, setTheme] = useState<Theme>(
+    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+  );
 
   useEffect(() => {
     const root = window.document.documentElement;
 
-    root.classList.remove(...THEME_CLASSES);
+    root.classList.remove("light", "dark", "soft");
 
     if (theme === "system") {
       const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
@@ -64,9 +46,8 @@ export function ThemeProvider({
   const value: ThemeProviderState = {
     theme,
     setTheme: (theme: Theme) => {
-      const next = sanitizeTheme(theme, "system");
-      localStorage.setItem(storageKey, next);
-      setTheme(next);
+      localStorage.setItem(storageKey, theme);
+      setTheme(theme);
     },
   };
 
