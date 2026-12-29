@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MOVESET_ENABLED } from "@/feature/moveset/flags";
 
 type Bullet = { label: string; description: string };
 
@@ -191,7 +192,7 @@ const sections: Section[] = [
       {
         label: "Theme",
         description:
-          "Pick Light, Soft, Dark or System from the theme dropdown in your profile.",
+          `Pick ${MOVESET_ENABLED ? "Light, Soft, Dark, Moveset or System" : "Light, Soft, Dark or System"} from the theme dropdown in your profile.`,
       },
       {
         label: "Logout",

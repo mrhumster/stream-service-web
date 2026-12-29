@@ -1,5 +1,5 @@
 import { Link, Outlet } from "react-router-dom";
-import { Menu, Sun, Star, Moon, Monitor, ChevronDown, ShieldAlert, Film, Library, CircleHelp, Activity as ActivityIcon, Users as UsersIcon } from "lucide-react";
+import { Menu, Sun, Star, Moon, Monitor, ChevronDown, ShieldAlert, Film, Library, CircleHelp, Activity as ActivityIcon, Users as UsersIcon, Swords } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -25,6 +25,7 @@ import { eraseAuth } from "@/feature/auth/authSlice";
 import { EmailVerificationBanner } from "@/components/email-verification";
 import { setAutoplay, setTheme } from "@/feature/settings/settingsSlice";
 import { useTheme, type Theme } from "@/components/theme-context";
+import { MOVESET_ENABLED } from "@/feature/moveset/flags";
 
 export const MainLayout = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -43,6 +44,9 @@ export const MainLayout = () => {
     { value: "light", label: "Light", icon: <Sun className="size-4" /> },
     { value: "soft", label: "Soft", icon: <Star className="size-4" /> },
     { value: "dark", label: "Dark", icon: <Moon className="size-4" /> },
+    ...(MOVESET_ENABLED
+      ? [{ value: "moveset" as Theme, label: "Moveset", icon: <Swords className="size-4" /> }]
+      : []),
     { value: "system", label: "System", icon: <Monitor className="size-4" /> },
   ];
 

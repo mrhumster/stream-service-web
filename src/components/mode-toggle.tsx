@@ -1,15 +1,20 @@
-import { Moon, Sun, Star } from "lucide-react";
+import { Moon, Sun, Star, Swords } from "lucide-react";
 
 import { Button } from "@/components/ui/8bit/button";
-import { useTheme } from "@/components/theme-context";
+import { useTheme, type Theme } from "@/components/theme-context";
+import { MOVESET_ENABLED } from "@/feature/moveset/flags";
+
+const THEME_CYCLE: Theme[] = MOVESET_ENABLED
+  ? ["light", "soft", "dark", "moveset"]
+  : ["light", "soft", "dark"];
 
 export function ModeToggle() {
   const { theme, setTheme } = useTheme();
 
   const cycle = () => {
-    if (theme === "light") setTheme("soft");
-    else if (theme === "soft") setTheme("dark");
-    else setTheme("light");
+    const index = THEME_CYCLE.indexOf(theme);
+    const next = index === -1 ? "light" : THEME_CYCLE[(index + 1) % THEME_CYCLE.length];
+    setTheme(next);
   };
 
   return (
@@ -32,6 +37,11 @@ export function ModeToggle() {
       <Moon
         className={`absolute size-5 transition-all ${
           theme === "dark" ? "rotate-0 scale-100" : "-rotate-90 scale-0"
+        }`}
+      />
+      <Swords
+        className={`absolute size-5 transition-all ${
+          theme === "moveset" ? "rotate-0 scale-100" : "rotate-90 scale-0"
         }`}
       />
       <span className="sr-only">Toggle theme</span>
