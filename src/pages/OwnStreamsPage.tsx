@@ -644,6 +644,7 @@ export const OwnStreamsPage = () => {
               stream={stream}
               selectable
               selected={selectedIds.has(stream.id)}
+              dateField="recorded_at"
               onToggle={toggleSelect}
             />
           ))}
@@ -653,7 +654,7 @@ export const OwnStreamsPage = () => {
       {/* Table view */}
       {data && streams.length > 0 && viewMode === "table" && (
         <Table>
-          <TableHeader>
+          <TableHeader className="uppercase">
             <TableRow>
               <TableHead className="w-10">
                 <label className="inline-flex cursor-pointer items-center">
@@ -673,7 +674,7 @@ export const OwnStreamsPage = () => {
                 <button
                   type="button"
                   onClick={() => handleSort("title")}
-                  className="inline-flex items-center hover:text-foreground transition-colors"
+                  className="inline-flex items-center uppercase hover:text-foreground transition-colors"
                 >
                   Title <SortIcon field="title" activeField={sortField} direction={sortDir} />
                 </button>
@@ -682,18 +683,27 @@ export const OwnStreamsPage = () => {
                 <button
                   type="button"
                   onClick={() => handleSort("status")}
-                  className="inline-flex items-center hover:text-foreground transition-colors"
+                  className="inline-flex items-center uppercase hover:text-foreground transition-colors"
                 >
                   Status <SortIcon field="status" activeField={sortField} direction={sortDir} />
                 </button>
               </TableHead>
               <TableHead className="w-24 hidden sm:table-cell">Visibility</TableHead>
               <TableHead className="w-20 hidden sm:table-cell">Duration</TableHead>
+              <TableHead className="w-36 hidden sm:table-cell">
+                <button
+                  type="button"
+                  onClick={() => handleSort("recorded_at")}
+                  className="inline-flex items-center uppercase whitespace-nowrap hover:text-foreground transition-colors"
+                >
+                  Recorded date <SortIcon field="recorded_at" activeField={sortField} direction={sortDir} />
+                </button>
+              </TableHead>
               <TableHead className="w-32">
                 <button
                   type="button"
                   onClick={() => handleSort("created_at")}
-                  className="inline-flex items-center hover:text-foreground transition-colors"
+                  className="inline-flex items-center uppercase hover:text-foreground transition-colors"
                 >
                   Created <SortIcon field="created_at" activeField={sortField} direction={sortDir} />
                 </button>
@@ -766,6 +776,15 @@ export const OwnStreamsPage = () => {
                     <span className="text-[10px] uppercase text-muted-foreground tabular-nums">
                       {stream.metadata?.duration
                         ? formatDuration(stream.metadata.duration)
+                        : "—"}
+                    </span>
+                  </TableCell>
+
+                  {/* Recorded date */}
+                  <TableCell className="hidden sm:table-cell">
+                    <span className="text-[10px] uppercase text-muted-foreground tabular-nums">
+                      {stream.metadata?.recorded_at
+                        ? formatDate(stream.metadata.recorded_at)
                         : "—"}
                     </span>
                   </TableCell>

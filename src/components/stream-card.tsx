@@ -27,18 +27,24 @@ export function StreamCard({
   showMeta = true,
   selectable = false,
   selected = false,
+  dateField = "created_at",
   onToggle,
 }: {
   stream: StreamResponse
   showMeta?: boolean
   selectable?: boolean
   selected?: boolean
+  dateField?: "created_at" | "recorded_at"
   onToggle?: (id: string) => void
 }) {
   const status = statusConfig[stream.status] ?? defaultStatus
   const [thumbnailError, setThumbnailError] = useState(false)
   const showThumbnail = hasThumbnail(stream.status) && !thumbnailError
   const navigate = useNavigate()
+  const cardDate =
+    dateField === "recorded_at"
+      ? stream.metadata?.recorded_at
+      : stream.created_at
 
   return (
     <Link to={`/streams/${stream.id}`} className="block">
@@ -140,7 +146,7 @@ export function StreamCard({
 
       {showMeta && (
         <CardFooter className="flex items-center justify-between border-t-2 border-foreground/10 px-4 py-2 text-[10px] text-muted-foreground">
-          <span>{formatDate(stream.created_at)}</span>
+          <span>{cardDate ? formatDate(cardDate) : "—"}</span>
           <span
             className={cn(
               "shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider",
